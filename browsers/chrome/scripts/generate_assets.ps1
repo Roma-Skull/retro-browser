@@ -1261,10 +1261,10 @@ $genTheme = ($Target -eq 'All' -or $Target -eq 'Theme')
 $genExtension = ($Target -eq 'All' -or $Target -eq 'Extension')
 
 if ($genTheme) {
-    # 1. NTP Wallpaper (5120x2160 full-bleed procedural PNG covering 1080p, 1440p, 4K, and 5K2K)
+    # 1. NTP Wallpaper (3168x1320 full-bleed procedural PNG: max ultrawide canvas within Chromium ImageSanitizer 16 MiB limit)
     [SynthwaveAssets.Generator]::BuildNtpWallpaper(
         (Join-Path $imgDir 'theme_ntp_background.png'),
-        5120, 2160, 500.0, 1200.0, $cVoidBg, 1984
+        3168, 1320, 306.0, 734.0, $cVoidBg, 1984
     )
 
     # 2. Browser Frame strips (2400x160)

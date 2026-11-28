@@ -261,8 +261,14 @@ if ($buildTheme) {
             throw "Missing image referenced in manifest.json: $relPath"
         }
         $bytes = [System.IO.File]::ReadAllBytes($fullPath)
-        if ($bytes.Length -lt 8 -or $bytes[0] -ne 0x89 -or $bytes[1] -ne 0x50 -or $bytes[2] -ne 0x4E -or $bytes[3] -ne 0x47) {
+        if ($bytes.Length -lt 24 -or $bytes[0] -ne 0x89 -or $bytes[1] -ne 0x50 -or $bytes[2] -ne 0x4E -or $bytes[3] -ne 0x47) {
             throw "File is not a valid PNG: $relPath"
+        }
+        $pngW = ([int]$bytes[16] -shl 24) -bor ([int]$bytes[17] -shl 16) -bor ([int]$bytes[18] -shl 8) -bor [int]$bytes[19]
+        $pngH = ([int]$bytes[20] -shl 24) -bor ([int]$bytes[21] -shl 16) -bor ([int]$bytes[22] -shl 8) -bor [int]$bytes[23]
+        $decodedBytes = [int64]$pngW * [int64]$pngH * 4L
+        if ($decodedBytes -gt 16773120L) {
+            throw "PNG '$relPath' (${pngW}x${pngH}, $decodedBytes decoded RGBA bytes) exceeds Chromium ImageSanitizer 16 MiB limit (kMaxImageCanvas)."
         }
     }
 
