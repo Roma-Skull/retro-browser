@@ -257,10 +257,10 @@ namespace SynthwaveAssets
             int waveCycles)
         {
             int cycles = Math.Max(1, waveCycles);
-            using (var bmp = new Bitmap(width, height, PixelFormat.Format24bppRgb))
+            using (var bmp = new Bitmap(width, height, PixelFormat.Format32bppArgb))
             {
                 var rect = new Rectangle(0, 0, width, height);
-                var data = bmp.LockBits(rect, ImageLockMode.WriteOnly, PixelFormat.Format24bppRgb);
+                var data = bmp.LockBits(rect, ImageLockMode.WriteOnly, PixelFormat.Format32bppArgb);
                 int stride = data.Stride;
                 byte[] buf = new byte[stride * height];
 
